@@ -38,6 +38,7 @@ public class SecurityConfig {
         //      - 인증이 성공하면, SecurityContext에 사용자의 인증 정보가 저장되고, 사용자는 원래 요청했던 리소스나 기본 페이지로 리다이렉션.
         httpSecurity.authorizeHttpRequests((authorizeHttpRequests) -> {
             authorizeHttpRequests.requestMatchers("/login").permitAll();
+            authorizeHttpRequests.requestMatchers("/signup").permitAll();
             authorizeHttpRequests.requestMatchers("/style.css").permitAll();
             authorizeHttpRequests.anyRequest().authenticated();
         });

@@ -72,8 +72,8 @@ public class UserController {
         }
 
         if (!userVO.getInputPW().equals(userVO.getConfirmPW())) {
-            bindingResult.rejectValue("pw2", "passwordInCorrect", "입력한 2개의 패스워드가 일치하지 않습니다.");
-            return "/login/signup_form";
+            bindingResult.rejectValue("confirmPW", "passwordInCorrect", "입력한 2개의 패스워드가 일치하지 않습니다.");
+            return "login/signup_form";
         }
 
         try {
@@ -81,11 +81,11 @@ public class UserController {
         } catch (DataIntegrityViolationException e) {
             e.printStackTrace();
             bindingResult.reject("signupFailed", "이미 가입된 회원입니다.");
-            return "/login/signup_form";
+            return "login/signup_form";
         } catch (Exception e) {
             e.printStackTrace();
             bindingResult.reject("signupFailed", e.getMessage());
-            return "/login/signup_form";
+            return "login/signup_form";
         }
         return "redirect:/task/list";
     }
